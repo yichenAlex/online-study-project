@@ -1,0 +1,2 @@
+"use strict";Object.defineProperty(exports,Symbol.toStringTag,{value:"Module"});const e=require("./common/vendor.js"),a={onLaunch:function(){e.index.__f__("warn","at App.vue:4","当前组件仅支持 uni_modules 目录结构 ，请升级 HBuilderX 到 3.1.0 版本以上！"),e.index.__f__("log","at App.vue:5","App Launch")},onShow:function(){e.index.__f__("log","at App.vue:8","App Show")},onHide:function(){e.index.__f__("log","at App.vue:11","App Hide")}};function p(){return{app:e.createSSRApp(a)}}p().app.mount("#app");exports.createApp=p;
+//# sourceMappingURL=../.sourcemap/mp-weixin/app.js.map

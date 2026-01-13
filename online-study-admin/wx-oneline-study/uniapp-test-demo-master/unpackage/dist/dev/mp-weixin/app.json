@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/tabbar/index/index",
+    "pages/login/index",
+    "pages/profile/index",
+    "pages/tabbar/learn/learn",
+    "pages/tabbar/home/home",
+    "pages/course/category",
+    "pages/course/detail",
+    "pages/course/play",
+    "pages/search/index",
+    "pages/order/list",
+    "pages/collection/list"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "uni-app在线教育",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8"
+  },
+  "tabBar": {
+    "color": "#999",
+    "selectedColor": "#4CAF50",
+    "backgroundColor": "#fff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "iconPath": "/static/tabbar/index1.png",
+        "pagePath": "pages/tabbar/index/index",
+        "selectedIconPath": "/static/tabbar/index1_selected.png",
+        "text": "首页"
+      },
+      {
+        "iconPath": "/static/tabbar/learn.png",
+        "pagePath": "pages/tabbar/learn/learn",
+        "selectedIconPath": "/static/tabbar/learn_selected.png",
+        "text": "学习中心"
+      },
+      {
+        "iconPath": "/static/tabbar/home.png",
+        "pagePath": "pages/tabbar/home/home",
+        "selectedIconPath": "/static/tabbar/home_selected.png",
+        "text": "个人中心"
+      }
+    ]
+  },
+  "usingComponents": {}
+}

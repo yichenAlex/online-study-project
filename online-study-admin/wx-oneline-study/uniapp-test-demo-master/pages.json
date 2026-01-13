@@ -1,0 +1,113 @@
+{
+	"pages": [
+		{
+			"path": "pages/tabbar/index/index",
+			"style": {
+				"navigationBarTitleText": "首页",
+				"enablePullDownRefresh": true,
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/login/index",
+			"style": {
+				"navigationBarTitleText": "登录页"
+			}
+		},
+		{
+			"path": "pages/profile/index",
+			"style": {
+				"navigationBarTitleText": " "
+			}
+		},
+		{
+			"path": "pages/tabbar/learn/learn",
+			"style": {
+				"navigationBarTitleText": "学习中心"
+			}
+		},
+		{
+			"path": "pages/tabbar/home/home",
+			"style": {
+				"navigationBarTitleText": "个人中心"
+			}
+		},
+		{
+			"path": "pages/course/category",
+			"style": {
+				"navigationBarTitleText": "课程分类"
+			}
+		},
+		{
+			"path": "pages/course/detail",
+			"style": {
+				"navigationBarTitleText": "课程详情"
+			}
+		},
+		{
+			"path": "pages/course/play",
+			"style": {
+				"navigationBarTitleText": "课程学习",
+				"app-plus": {
+					"titleNView": false,
+					" immersive": "full"
+				}
+			}
+		},
+		{
+			"path": "pages/search/index",
+			"style": {
+				"navigationBarTitleText": "搜索"
+			}
+		},
+		{
+			"path": "pages/order/list",
+			"style": {
+				"navigationBarTitleText": "我的订单"
+			}
+		},
+		{
+			"path": "pages/collection/list",
+			"style": {
+				"navigationBarTitleText": "我的收藏"
+			}
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "uni-app在线教育",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8",
+		"app-plus": {
+			"background": "#efeff4"
+		}
+	},
+	"tabBar": {
+		"color": "#999",
+		"selectedColor": "#4CAF50",
+		"backgroundColor": "#fff",
+		"borderStyle": "white",
+		"list": [
+			{
+				"iconPath": "/static/tabbar/index1.png",
+				"pagePath": "pages/tabbar/index/index",
+				"selectedIconPath": "/static/tabbar/index1_selected.png",
+				"text": "首页"
+			},
+			{
+				"iconPath": "/static/tabbar/learn.png",
+				"pagePath": "pages/tabbar/learn/learn",
+				"selectedIconPath": "/static/tabbar/learn_selected.png",
+				"text": "学习中心"
+			},
+			{
+				"iconPath": "/static/tabbar/home.png",
+				"pagePath": "pages/tabbar/home/home",
+				"selectedIconPath": "/static/tabbar/home_selected.png",
+				"text": "个人中心"
+			}
+		]
+	}
+}
