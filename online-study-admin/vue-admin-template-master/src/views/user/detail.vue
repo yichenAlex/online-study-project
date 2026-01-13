@@ -8,7 +8,7 @@
       
       <el-form :model="user" label-width="120px">
         <el-form-item label="用户ID">
-          <el-input v-model="user.id" readonly></el-input>
+          <el-input v-model="user._id" readonly></el-input>
         </el-form-item>
         
         <el-form-item label="用户名">
@@ -29,8 +29,8 @@
         
         <el-form-item label="用户状态">
           <el-select v-model="user.status" placeholder="请选择用户状态">
-            <el-option label="启用" value="active"></el-option>
-            <el-option label="禁用" value="disabled"></el-option>
+            <el-option label="启用" value="1"></el-option>
+            <el-option label="禁用" value="0"></el-option>
           </el-select>
         </el-form-item>
         
@@ -77,11 +77,19 @@ export default {
     getUserInfo() {
       const id = this.$route.params.id
       getUserDetail(id).then(response => {
-        this.user = response.data
+        const userData = response.data
+        // 确保状态值为字符串类型，与下拉框选项值匹配
+        userData.status = userData.status.toString()
+        this.user = userData
       })
     },
     updateStatus() {
-      updateUserStatus(this.user).then(response => {
+      // 将字符串状态值转换为数字类型：'1' → 1，'0' → 0
+      const userData = {
+        ...this.user,
+        status: parseInt(this.user.status)
+      }
+      updateUserStatus(userData).then(response => {
         this.$message.success('状态更新成功')
       })
     },

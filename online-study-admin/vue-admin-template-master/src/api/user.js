@@ -3,7 +3,7 @@ import request from '@/utils/request'
 // 用户登录
 export function login(data) {
   return request({
-    url: '/admin/user/login',
+    url: '/vue-admin-template/user/login',
     method: 'post',
     data
   })
@@ -12,7 +12,7 @@ export function login(data) {
 // 获取用户信息
 export function getInfo(token) {
   return request({
-    url: '/admin/user/info',
+    url: '/vue-admin-template/user/info',
     method: 'get'
   })
 }
@@ -20,7 +20,7 @@ export function getInfo(token) {
 // 用户退出
 export function logout() {
   return request({
-    url: '/admin/user/logout',
+    url: '/vue-admin-template/user/logout',
     method: 'post'
   })
 }
@@ -28,7 +28,7 @@ export function logout() {
 // 获取用户列表
 export function getUserList(params) {
   return request({
-    url: '/admin/user/list',
+    url: '/vue-admin-template/user/list',
     method: 'get',
     params
   })
@@ -37,16 +37,18 @@ export function getUserList(params) {
 // 获取用户详情
 export function getUserDetail(id) {
   return request({
-    url: `/admin/user/detail/${id}`,
+    url: `/vue-admin-template/user/detail/${id}`,
     method: 'get'
   })
 }
 
 // 更新用户状态
 export function updateUserStatus(data) {
+  // 将布尔值转换为数字：true → 1，false → 0
+  const statusNum = data.status ? 1 : 0
   return request({
-    url: `/admin/user/status/${data.id}`,
+    url: `/vue-admin-template/user/status/${data._id}`,
     method: 'put',
-    data: { status: data.status }
+    data: { status: statusNum }
   })
 }

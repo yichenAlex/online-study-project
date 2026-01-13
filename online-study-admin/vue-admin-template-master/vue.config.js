@@ -39,7 +39,7 @@ module.exports = {
     // before: require('./mock/mock-server.js'),
     proxy: {
       '/dev-api': {
-        target: 'http://localhost:8888/api',
+        target: 'http://localhost:3001',
         changeOrigin: true,
         pathRewrite: {
           '^/dev-api': ''

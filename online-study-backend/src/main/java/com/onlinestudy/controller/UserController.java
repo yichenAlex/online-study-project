@@ -18,12 +18,13 @@ public class UserController {
 
     /**
      * 用户登录
-     * @param username 用户名
-     * @param password 密码
+     * @param user 用户信息
      * @return 响应结果
      */
     @PostMapping("/login")
-    public Result<?> login(@RequestParam String username, @RequestParam String password) {
+    public Result<?> login(@RequestBody User user) {
+        String username = user.getUsername();
+        String password = user.getPassword();
         java.util.Map<String, Object> result = userService.login(username, password);
         return Result.success(result);
     }

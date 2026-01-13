@@ -6,6 +6,7 @@ import com.onlinestudy.entity.Course;
 import com.onlinestudy.mapper.CourseMapper;
 import com.onlinestudy.service.CourseService;
 import org.springframework.stereotype.Service;
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -61,6 +62,35 @@ public class CourseServiceImpl extends ServiceImpl<CourseMapper, Course> impleme
      */
     @Override
     public Course addCourse(Course course) {
+        // 设置默认值
+        if (course.getCover() == null) {
+            course.setCover("/default-course-cover.jpg");
+        }
+        if (course.getPrice() == null) {
+            course.setPrice(new BigDecimal(0));
+        }
+        if (course.gettPrice() == null) {
+            course.settPrice(course.getPrice());
+        }
+        if (course.getStudents() == null) {
+            course.setStudents(0);
+        }
+        if (course.getLessons() == null) {
+            course.setLessons(0);
+        }
+        if (course.getRating() == null) {
+            course.setRating(new BigDecimal(0));
+        }
+        if (course.getDeleted() == null) {
+            course.setDeleted(0);
+        }
+        // 设置默认年级和学科（如果未提供）
+        if (course.getGrade() == null) {
+            course.setGrade("未知");
+        }
+        if (course.getSubjectId() == null) {
+            course.setSubjectId(1L); // 默认使用第一个学科（语文）
+        }
         this.save(course);
         return course;
     }

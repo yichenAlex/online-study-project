@@ -11,9 +11,11 @@
       <el-button type="primary" @click="search">搜索</el-button>
       <el-button type="success" @click="addCourse">添加课程</el-button>
     </div>
-    
+
     <el-table :data="courseList" style="width: 100%" border>
-      <el-table-column prop="id" label="ID" width="80"></el-table-column>
+      <el-table-column
+        type="index"
+        width="50"/>
       <el-table-column prop="title" label="课程名称"></el-table-column>
       <el-table-column prop="teacher" label="讲师"></el-table-column>
       <el-table-column prop="type" label="课程类型">
@@ -33,7 +35,7 @@
         </template>
       </el-table-column>
     </el-table>
-    
+
     <div class="pagination">
       <el-pagination
         @size-change="handleSizeChange"

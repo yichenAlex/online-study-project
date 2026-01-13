@@ -5,6 +5,10 @@ import com.onlinestudy.service.CourseService;
 import com.onlinestudy.utils.Result;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+import java.io.File;
+import java.io.IOException;
+import java.util.UUID;
 
 import java.util.List;
 
@@ -111,5 +115,39 @@ public class CourseController {
         Long userId = 1L;
         boolean isPurchased = courseService.checkCoursePurchase(id, userId);
         return Result.success(isPurchased);
+    }
+    
+    /**
+     * 上传课程封面
+     * @param file 封面图片文件
+     * @return 响应结果
+     */
+    @PostMapping("/uploadCover")
+    public Result<?> uploadCover(@RequestParam("file") MultipartFile file) {
+        if (file.isEmpty()) {
+            return Result.error(400, "上传文件不能为空");
+        }
+        
+        // 生成唯一文件名
+        String originalFilename = file.getOriginalFilename();
+        String suffix = originalFilename.substring(originalFilename.lastIndexOf("."));
+        String fileName = UUID.randomUUID() + suffix;
+        
+        // 保存文件到本地（实际项目中应该保存到云存储或指定目录）
+        String filePath = "D:/uploads/course/";
+        File dest = new File(filePath + fileName);
+        if (!dest.getParentFile().exists()) {
+            dest.getParentFile().mkdirs();
+        }
+        
+        try {
+            file.transferTo(dest);
+            // 返回文件URL（实际项目中应该返回完整的访问URL）
+            String fileUrl = "/uploads/course/" + fileName;
+            return Result.success("fileUrl", fileUrl);
+        } catch (IOException e) {
+            e.printStackTrace();
+            return Result.error(500, "上传失败：" + e.getMessage());
+        }
     }
 }

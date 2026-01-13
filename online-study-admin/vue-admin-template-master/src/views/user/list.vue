@@ -10,9 +10,11 @@
       </el-select>
       <el-button type="primary" @click="search">搜索</el-button>
     </div>
-    
+
     <el-table :data="userList" style="width: 100%" border>
-      <el-table-column prop="id" label="ID" width="80"></el-table-column>
+      <el-table-column
+        type="index"
+        width="50" />
       <el-table-column prop="username" label="用户名"></el-table-column>
       <el-table-column prop="nickname" label="昵称"></el-table-column>
       <el-table-column prop="phone" label="手机号"></el-table-column>
@@ -30,11 +32,11 @@
       <el-table-column prop="createTime" label="创建时间" width="180"></el-table-column>
       <el-table-column label="操作" width="150">
         <template slot-scope="scope">
-          <el-button type="primary" size="small" @click="viewDetail(scope.row.id)">详情</el-button>
+          <el-button type="primary" size="small" @click="viewDetail(scope.row._id)">详情</el-button>
         </template>
       </el-table-column>
     </el-table>
-    
+
     <div class="pagination">
       <el-pagination
         @size-change="handleSizeChange"
@@ -79,7 +81,11 @@ export default {
         status: this.searchForm.status
       }
       getUserList(params).then(response => {
-        this.userList = response.data.list
+        // 将后端返回的数字状态转换为布尔值：1 → true，0 → false
+        this.userList = response.data.list.map(user => ({
+          ...user,
+          status: user.status === 1
+        }))
         this.total = response.data.total
       })
     },

@@ -25,6 +25,7 @@
         <el-upload
           class="avatar-uploader"
           :action="uploadUrl"
+          :headers="{ Authorization: 'Bearer ' + token }"
           :on-success="handleAvatarSuccess"
           :show-file-list="false">
           <img v-if="courseForm.cover" :src="courseForm.cover" class="avatar">
@@ -47,6 +48,7 @@
 
 <script>
 import { addCourse } from '@/api/course'
+import { mapGetters } from 'vuex'
 
 export default {
   data() {
@@ -59,7 +61,7 @@ export default {
         cover: '',
         description: ''
       },
-      uploadUrl: '/vue-admin-template/course/uploadCover',
+      uploadUrl: process.env.VUE_APP_BASE_API + '/vue-admin-template/course/uploadCover',
       rules: {
         title: [{ required: true, message: '请输入课程名称', trigger: 'blur' }],
         teacher: [{ required: true, message: '请输入讲师姓名', trigger: 'blur' }],
@@ -91,6 +93,9 @@ export default {
     goBack() {
       this.$router.push('/course/list')
     }
+  },
+  computed: {
+    ...mapGetters(['token'])
   }
 }
 </script>
