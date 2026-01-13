@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: online-study-backend
+  
+  # 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/online_study?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+  
+  # Redis配置
+  redis:
+    host: localhost
+    port: 6379
+    password: 
+    database: 0
+  
+  # Jackson配置
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+# 服务器配置
+server:
+  port: 8888
+  servlet:
+    context-path: /api
+
+# MyBatis Plus配置
+mybatis-plus:
+  # 实体扫描，多个package用逗号或者分号分隔
+  type-aliases-package: com.onlinestudy.entity
+  # 映射文件位置
+  mapper-locations: classpath*:/mapper/**/*.xml
+  # 配置MyBatis日志
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 驼峰命名转换
+    map-underscore-to-camel-case: true
+  # 全局配置
+  global-config:
+    db-config:
+      # 主键类型 AUTO:数据库ID自增，INPUT:用户输入ID，ASSIGN_ID:全局唯一ID，ASSIGN_UUID:全局唯一ID
+      id-type: AUTO
+      # 逻辑删除字段名
+      logic-delete-field: deleted
+      # 逻辑删除值
+      logic-delete-value: 1
+      # 未逻辑删除值
+      logic-not-delete-value: 0
+
+# JWT配置
+jwt:
+  # JWT密钥
+  secret: online-study-secret-key-2026
+  # JWT过期时间（毫秒）
+  expire: 86400000
+  # JWT刷新时间（毫秒）
+  refresh-expire: 604800000
