@@ -3,7 +3,7 @@ import request from '@/utils/request'
 // 用户登录
 export function login(data) {
   return request({
-    url: '/vue-admin-template/user/login',
+    url: '/admin/user/login',
     method: 'post',
     data
   })
@@ -12,16 +12,15 @@ export function login(data) {
 // 获取用户信息
 export function getInfo(token) {
   return request({
-    url: '/vue-admin-template/user/info',
-    method: 'get',
-    params: { token }
+    url: '/admin/user/info',
+    method: 'get'
   })
 }
 
 // 用户退出
 export function logout() {
   return request({
-    url: '/vue-admin-template/user/logout',
+    url: '/admin/user/logout',
     method: 'post'
   })
 }
@@ -29,7 +28,7 @@ export function logout() {
 // 获取用户列表
 export function getUserList(params) {
   return request({
-    url: '/vue-admin-template/user/list',
+    url: '/admin/user/list',
     method: 'get',
     params
   })
@@ -38,7 +37,7 @@ export function getUserList(params) {
 // 获取用户详情
 export function getUserDetail(id) {
   return request({
-    url: `/vue-admin-template/user/detail/${id}`,
+    url: `/admin/user/detail/${id}`,
     method: 'get'
   })
 }
@@ -46,7 +45,7 @@ export function getUserDetail(id) {
 // 更新用户状态
 export function updateUserStatus(data) {
   return request({
-    url: `/vue-admin-template/user/status/${data.id}`,
+    url: `/admin/user/status/${data.id}`,
     method: 'put',
     data: { status: data.status }
   })

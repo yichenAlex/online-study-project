@@ -10,6 +10,9 @@ import com.onlinestudy.utils.JwtUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * 用户服务实现类
  */
@@ -26,7 +29,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
      * @return 用户信息和token
      */
     @Override
-    public User login(String username, String password) {
+    public Map<String, Object> login(String username, String password) {
         // 根据用户名查询用户
         QueryWrapper<User> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("username", username);
@@ -51,7 +54,11 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         String token = jwtUtils.generateToken(user.getId(), user.getUsername());
         // TODO: 将token存储到Redis
 
-        return user;
+        // 返回用户信息和token
+        Map<String, Object> result = new HashMap<>();
+        result.put("user", user);
+        result.put("token", token);
+        return result;
     }
 
     /**

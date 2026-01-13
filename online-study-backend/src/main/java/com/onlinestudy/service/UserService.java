@@ -14,7 +14,7 @@ public interface UserService extends IService<User> {
      * @param password 密码
      * @return 用户信息和token
      */
-    User login(String username, String password);
+    java.util.Map<String, Object> login(String username, String password);
 
     /**
      * 根据token获取用户信息

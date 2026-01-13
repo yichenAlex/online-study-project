@@ -24,8 +24,8 @@ public class UserController {
      */
     @PostMapping("/login")
     public Result<?> login(@RequestParam String username, @RequestParam String password) {
-        User user = userService.login(username, password);
-        return Result.success(user);
+        java.util.Map<String, Object> result = userService.login(username, password);
+        return Result.success(result);
     }
 
     /**

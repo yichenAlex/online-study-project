@@ -1,12 +1,10 @@
 package com.onlinestudy.utils;
 
 import com.onlinestudy.result.ResultCode;
-import lombok.Data;
 
 /**
  * 统一响应结果类
  */
-@Data
 public class Result<T> {
 
     /**
@@ -168,5 +166,53 @@ public class Result<T> {
      */
     public static <T> Result<T> userDisabled() {
         return new Result<>(ResultCode.USER_DISABLED.getCode(), ResultCode.USER_DISABLED.getMessage(), null);
+    }
+
+    /**
+     * 获取状态码
+     * @return 状态码
+     */
+    public Integer getCode() {
+        return code;
+    }
+
+    /**
+     * 设置状态码
+     * @param code 状态码
+     */
+    public void setCode(Integer code) {
+        this.code = code;
+    }
+
+    /**
+     * 获取提示信息
+     * @return 提示信息
+     */
+    public String getMessage() {
+        return message;
+    }
+
+    /**
+     * 设置提示信息
+     * @param message 提示信息
+     */
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    /**
+     * 获取响应数据
+     * @return 响应数据
+     */
+    public T getData() {
+        return data;
+    }
+
+    /**
+     * 设置响应数据
+     * @param data 响应数据
+     */
+    public void setData(T data) {
+        this.data = data;
     }
 }
